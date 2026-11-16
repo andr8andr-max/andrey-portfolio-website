@@ -1,0 +1,753 @@
+/* ==========================================================================
+   roses.css — «Розы и пионы»  (единственный вариант открытки)
+   Много света, небо, стекло, фото-фоны глав.
+   ========================================================================== */
+
+:root,
+.theme-roses {
+     --gap-chapter: clamp(12px, 1.8vw, 22px);
+     --paper:      #fdfaf6;
+  --paper-2:    #f2f8fb;
+  --card:       #ffffff;
+  --card-ink:   #2f3b39;
+
+  --ink:        #26332f;
+  --ink-soft:   #55635f;
+  --ink-faint:  #8b9a96;
+
+  --gold:       #b08b45;
+  --gold-soft:  #ecd9b0;
+  --accent:     #e23a5f;
+  --accent-soft:rgba(226, 58, 95, .12);
+  --on-accent:  #fff8f9;
+
+  --sky-1:      #a9d6f2;
+  --sky-2:      #d6ecfa;
+  --sky-3:      #fbf4e6;
+  --petal:      #f8cbd4;
+  --petal-2:    #efa5b7;
+  --petal-3:    #fde4e9;
+  --leaf:       #33594a;
+
+  --line:       rgba(38, 51, 47, .13);
+  --line-soft:  rgba(38, 51, 47, .06);
+
+  --shadow-s:   0 2px 14px rgba(90, 110, 120, .07);
+  --shadow-m:   0 22px 50px -22px rgba(90, 110, 120, .38);
+  --shadow-l:   0 44px 90px -30px rgba(90, 110, 120, .48);
+
+  --r-s: 14px;
+  --r-m: 22px;
+  --r-l: 30px;
+  --r-xl: 44px;
+
+  --bar-bg:  rgba(253, 250, 246, .74);
+  --dock-bg: rgba(255, 255, 255, .78);
+  --pcard-bg: #ffffff;
+  --pcard-r: 24px;
+  --pcard-pad: 14px;
+  --card-pad: 14px;
+  --pcard-shadow: 0 18px 40px -16px rgba(70, 90, 100, .42);
+  --pcard-shadow-front: 0 40px 80px -22px rgba(70, 90, 100, .54);
+  --pcard-photo-bg: #f2eaee;
+  --mote-color: #f5b8c6;
+  --focus: var(--accent);
+
+  /* Размеры колоды фотографий */
+  --card-w: clamp(290px, 38vw, 470px);
+  --card-h: calc(var(--card-w) * 1.3);
+  --deck-h: calc(var(--card-h) + 44px);
+  --pile-shift: .82;
+
+  /* Подпись: одна переменная на обе — верхнюю и нижнюю.
+     Это значение рассчитано на 3 строки, переопределение в конце файла — на 4.
+     --sig-narrow ставит сам запрос ниже: это единственное место, где живёт
+     порог, и его же читает signature.js, чтобы выбрать текст подписи. */
+  --sig-size: 5rem;
+  --sig-size: clamp(2.3rem, 6.2vw, 5.45rem);
+  --sig-narrow: 0;
+
+  --f-display: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-serif:   Georgia, "Iowan Old Style", "Palatino Linotype", Cambria, serif;
+  --f-century: "Century Gothic", "URW Gothic", "Avant Garde", "Futura", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --f-script:  "Caveat", "Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", cursive;
+  --script-font: var(--f-script);
+}
+
+/* --------------------------------------------------------------------------
+   1. Небо, солнце, облака
+   -------------------------------------------------------------------------- */
+.theme-roses .page__bg {
+  background:
+    radial-gradient(52% 40% at 78% 8%,  rgba(255, 244, 214, .95) 0%, rgba(255, 244, 214, 0) 62%),
+    radial-gradient(60% 46% at 20% 22%, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 34%, #f4f7f4 68%, var(--sky-3) 100%);
+  background-attachment: fixed;
+}
+
+.theme-roses .sky-rays {
+  position: fixed;
+  inset: -30%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .45;
+  background: conic-gradient(from 0deg at 62% -6%,
+    rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .5) 6deg, rgba(255, 255, 255, 0) 13deg,
+    rgba(255, 255, 255, 0) 26deg, rgba(255, 255, 255, .38) 32deg, rgba(255, 255, 255, 0) 39deg,
+    rgba(255, 255, 255, 0) 58deg, rgba(255, 255, 255, .3) 65deg, rgba(255, 255, 255, 0) 73deg);
+  animation: rays-turn 90s linear infinite;
+  -webkit-mask-image: radial-gradient(60% 55% at 62% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(60% 55% at 62% 0%, #000 0%, transparent 70%);
+}
+@keyframes rays-turn { to { rotate: 360deg; } }
+
+.theme-roses .clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .7;
+}
+.theme-roses .cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(60% 100% at 40% 60%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%);
+  filter: blur(10px);
+  animation: cloud-drift linear infinite;
+}
+@keyframes cloud-drift {
+  from { translate: -22vw 0; }
+  to   { translate: 118vw 0; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Фотографии-фоны глав
+   -------------------------------------------------------------------------- */
+/* Фон ставим в самом CSS: url() внутри CSS-переменной, объявленной в разметке,
+   браузер разрешает относительно assets/css/, и картинка не находится.
+   Пути ниже — относительно assets/css/roses.css */
+.chap__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(1.28) contrast(1.05);
+}
+
+.chap--1 .chap__bg { background-image: url("../photos/bg1_4x.webp"); }
+.chap--2 .chap__bg { background-image: url("../photos/bg2_4x.webp"); }
+.chap--3 .chap__bg { background-image: url("../photos/bg3.jpg"); }
+.chap--4 .chap__bg { background-image: url("../photos/bg4.jpg"); }
+
+/* ---- Блоки 4 и 5: ОДИН фон bg5_4x на оба разом ----------------------
+   Раньше картинка ставилась в каждый блок отдельно — стык был виден.
+   Теперь обе главы лежат внутри .duo, а фотография одна на весь
+   объединённый блок: от верха главы 4 до низа главы 5, без разрыва.
+   Файл — сжатый WebP из исходника 1024x1536 (было 3,8 МБ PNG). */
+.duo {
+  position: relative;
+  isolation: isolate;
+}
+
+.duo__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* фон сдвинут вниз относительно блока: при cover по оси, где картинка
+   совпадает с блоком, свободных пикселей нет, поэтому вместо bottom
+   (он поднимает кадр, показывая нижнюю часть фото) вешаем top — кадр
+   уезжает вниз, а обрезка съедает низ */
+  /* белая полупрозрачная маска: отдельный слой поверх фото */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .34)),
+    url("../photos/bg5_4x.webp");
+  background-position: center top;
+  background-size: auto, cover;
+  background-repeat: no-repeat;
+  /* фильтр — как у глав 1–4 */
+  filter: saturate(1.28) contrast(1.05);
+}
+
+/* мягкие края — только сверху и снизу объединённого блока,
+   между главами 4 и 5 затухания нет, картинка идёт непрерывно */
+.duo__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 253, 250, .97) 0%,
+      rgba(255, 253, 250, .55) 5.5%,
+      rgba(255, 253, 250, 0) 17%),
+    linear-gradient(0deg,
+      rgba(255, 253, 250, .97) 0%,
+      rgba(255, 253, 250, .55) 5.5%,
+      rgba(255, 253, 250, 0) 17%),
+    linear-gradient(180deg,
+      rgba(255, 250, 248, .18) 0%,
+      rgba(255, 250, 248, .02) 45%,
+      rgba(255, 250, 248, 0) 100%);
+}
+
+/* у обеих глав собственный фона больше нет — он общий, на .duo */
+
+.chap__bg--top    { background-position: center top; }
+.chap__bg--bottom { background-position: center bottom; }
+
+/* Мягкое светлое пятно под текстом — по краям фотография видна полностью */
+.chap__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(76% 58% at 50% 46%,
+    rgba(255, 253, 250, .74) 0%,
+    rgba(255, 253, 250, .44) 54%,
+    rgba(255, 253, 250, .12) 100%);
+}
+
+/* Плюс мягкое затухание к верхнему и нижнему краю — стыки блоков
+   переходят плавно, без резких линий */
+.chap__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 253, 250, .97) 0%,
+      rgba(255, 253, 250, .55) 4.5%,
+      rgba(255, 253, 250, 0) 15%),
+    linear-gradient(0deg,
+      rgba(255, 253, 250, .97) 0%,
+      rgba(255, 253, 250, .55) 4.5%,
+      rgba(255, 253, 250, 0) 15%),
+    linear-gradient(180deg,
+      rgba(255, 253, 250, .22) 0%,
+      rgba(255, 250, 248, .04) 45%,
+      rgba(255, 253, 250, .26) 100%);
+}
+
+/* для коллажа нужен чуть больший по ширине контейнер */
+.chap--5 { --wrap: 1360px; }
+
+/* поверх фотографий текст читается за счёт мягкого свечения */
+.chap .eyebrow,
+.chap .title,
+.chap .lead,
+.chap .hero__title {
+  text-shadow: 0 2px 16px rgba(255, 255, 255, .95), 0 1px 3px rgba(255, 255, 255, .9);
+}
+
+/* Засветка фона под всеми заголовками блоков: мягкое белое пятно,
+   чтобы текст читался поверх фотографии */
+.chap .eyebrow,
+.chap .title,
+.chap .lead,
+.chap .greet__to,
+.chap .hero__title,
+.chap .finale__title {
+  background-image: radial-gradient(70% 146% at 50% 50%,
+    rgba(255, 253, 250, .95) 0%,
+    rgba(255, 253, 250, .74) 38%,
+    rgba(255, 253, 250, .34) 64%,
+    rgba(255, 253, 250, 0) 82%);
+  padding: .3em 1em;
+  border-radius: .8em;
+}
+
+/* Подложку расширили — держим прежнюю ширину текста, чтобы строки не переехали.
+   Горизонтальный отступ вырос с .6em до 1em, то есть на .4em в сторону:
+   ровно на столько и расширился бокс, иначе текст стал бы шире и перенос поехал. */
+.chap .title,
+.chap .lead,
+.chap .hero__title { margin-inline: -.4em }
+.chap .greet__to { max-width: calc(22ch + .8em); }
+.chap .finale__title { max-width: calc(30ch + .8em); }
+
+.chap > .wrap,
+.chap > .hero__inner { position: relative; z-index: 2; }
+
+/* --------------------------------------------------------------------------
+   3. Пионы и розы
+   -------------------------------------------------------------------------- */
+.bloom {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--petal);
+}
+.bloom svg { width: 100%; height: 100%; overflow: visible; }
+
+.theme-roses .hero .bloom--hero {
+  top: 50%;
+  right: -7%;
+  translate: 0 -50%;
+  width: min(56vw, 600px);
+  opacity: .34;
+  animation: bloom-breathe 14s var(--e-soft) infinite;
+}
+.theme-roses .hero .bloom--hero2 {
+  top: auto;
+  bottom: -9%;
+  left: -9%;
+  translate: none;
+  width: min(44vw, 460px);
+  opacity: .26;
+  animation: bloom-breathe 18s var(--e-soft) infinite reverse;
+}
+@keyframes bloom-breathe {
+  0%, 100% { scale: 1;     rotate: 0deg; }
+  50%      { scale: 1.045; rotate: 3deg; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Шапка
+   -------------------------------------------------------------------------- */
+.theme-roses .topbar {
+  justify-content: flex-start;
+  padding-block: 16px;
+}
+
+.theme-roses .topbar__mark {
+  gap: 11px;
+  padding: 10px 20px 10px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: var(--shadow-s);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  font-size: var(--t-sm);
+  letter-spacing: .12em;
+  text-transform: none;
+  color: var(--ink);
+  transition: background-color var(--d-fast), box-shadow var(--d-fast);
+}
+.theme-roses .topbar__mark:hover { background: rgba(255, 255, 255, .85); }
+
+.theme-roses .topbar__mark svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   5. HERO
+   -------------------------------------------------------------------------- */
+.theme-roses .hero {
+  min-height: 100svh;
+  padding-top: 128px;
+  padding-bottom: clamp(56px, 9vh, 90px);
+}
+
+.theme-roses .hero__badge {
+  background: rgba(255, 255, 255, .72);
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow: var(--shadow-s);
+  letter-spacing: .2em;
+}
+
+.theme-roses .hero__title {
+  font-weight: 300;
+  letter-spacing: -.028em;
+  line-height: 1.08;
+  max-width: none;
+  text-shadow: 0 14px 44px rgba(255, 255, 255, .85), 0 2px 10px rgba(255, 255, 255, .9);
+}
+.theme-roses .hero__line { display: block; }
+.theme-roses .hero__title .hl { color: var(--accent); }
+.theme-roses .hero__title .hl::after { background: var(--gold-soft); opacity: .9; height: .05em; }
+
+.theme-roses .hero__sub {
+  max-width: 44ch;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   6. Стекло
+   -------------------------------------------------------------------------- */
+.glass {
+  background: rgba(255, 255, 255, .68);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-m), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+.eyebrow { color: var(--accent); letter-spacing: .26em; }
+.title { font-weight: 300; letter-spacing: -.02em; }
+.title em { font-style: normal; color: var(--accent); }
+.lead { color: var(--ink-soft); }
+
+/* --------------------------------------------------------------------------
+   7. Глава 1 — стеклянная плитка с надписью
+   -------------------------------------------------------------------------- */
+/* Обращение — тот же шрифт, что и заголовки глав */
+.greet { gap: clamp(16px, 2.6vh, 26px); }
+
+.greet__to {
+  max-width: 22ch;
+  font-family: var(--f-display);
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.1rem);
+  line-height: 1.16;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.signature {
+  width: 100%;
+  max-width: 940px;
+  justify-items: stretch;
+}
+
+.signature__glass {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(30px, 5vw, 66px) clamp(20px, 4.5vw, 56px);
+  border-radius: var(--r-l);
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  backdrop-filter: blur(24px) saturate(1.55);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: var(--shadow-m), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+
+/* для рукописного режима сцена пустой — не мешает центровке.
+   Именно display:none, а не min-height:0: пустой бокс всё равно занимает
+   строку грида, и gap:.signature (10px) сдвигал текст на 10px вниз. */
+.signature[data-style="ink"] .signature__stage { display: none; }
+
+.signature__stage {
+  min-height: clamp(90px, 17vw, 210px);
+}
+
+.theme-roses .signature__text {
+  font-size: 5rem;
+  font-size: var(--sig-size);
+  line-height: 1.34;
+  color: var(--leaf);
+  text-align: center;
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+.theme-roses .signature[data-style="draw"] .signature__text { white-space: normal; }
+.theme-roses .signature[data-style="draw"] .signature__stage { min-height: 0; }
+
+.signature__caption {
+  letter-spacing: .3em;
+  color: var(--accent);
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Глава 2 — письмо
+   -------------------------------------------------------------------------- */
+.sheet {
+  max-width: 900px;
+  margin-inline: auto;
+  border-radius: var(--r-l);
+  background: rgba(255, 255, 255, .76);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: var(--shadow-m);
+  text-align: left;
+}
+
+.letter {
+  font-family: var(--f-century);
+  font-size: clamp(1.02rem, .95rem + .5vw, 1.32rem);
+  line-height: 1.78;
+  letter-spacing: .002em;
+  max-width: none;
+}
+.letter__lead::first-letter { color: var(--accent); }
+.letter mark {
+  background: rgba(226, 58, 95, .12);
+  color: inherit;
+  font-weight: 700;
+}
+
+.letter__sign {
+  margin-top: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--f-serif);
+  font-size: clamp(.98rem, .9rem + .5vw, 1.28rem);
+  color: var(--ink-soft);
+  text-align: center;
+}
+.letter__sign svg { width: 1.25em; height: 1.25em; flex: none; color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   9. Глава 3 — пожелания
+   -------------------------------------------------------------------------- */
+.wish-all {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(28px, 4.4vw, 54px) clamp(24px, 4.6vw, 60px);
+  border-radius: var(--r-l);
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: var(--shadow-m);
+  text-align: center;
+}
+.wish-all p {
+  font-family: var(--f-century);
+  font-size: clamp(1.02rem, .96rem + .5vw, 1.34rem);
+  line-height: 1.72;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.wish-all::before,
+.wish-all::after {
+  border-color: rgba(245, 184, 198, .55);
+  border-radius: calc(var(--r-l) - 10px);
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(16px, 2.2vw, 26px);
+}
+
+.card {
+  gap: 14px;
+  padding: clamp(24px, 2.8vw, 34px);
+  border-radius: var(--r-l);
+  background: rgba(255, 255, 255, .76);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: var(--shadow-m);
+}
+.card:hover {
+  border-color: rgba(245, 184, 198, .95);
+  background: rgba(255, 255, 255, .92);
+}
+.card::after { display: none; }
+
+.card__head {
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* кружок с конвертиком и сердечком */
+.card__emoji {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(145deg, var(--petal-3), var(--petal-2));
+  box-shadow: 0 10px 22px -10px var(--accent);
+  font-size: 0;
+}
+.card__emoji svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+  color: #fff;
+}
+
+.card__name { font-weight: 400; letter-spacing: -.01em; }
+.card__role { color: var(--accent); letter-spacing: .12em; }
+.card__text {
+  font-family: var(--f-serif);
+  color: var(--ink-soft);
+}
+.card__quote { color: var(--petal-2); }
+
+/* --------------------------------------------------------------------------
+   10. Глава 4 — коллаж: стопка слева ↔ стопка справа
+   -------------------------------------------------------------------------- */
+.theme-roses .deck { gap: 20px; }
+
+.theme-roses .pcard {
+  padding: var(--pcard-pad) var(--pcard-pad) 0;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: var(--pcard-r);
+}
+.theme-roses .pcard.is-front {
+  box-shadow: var(--pcard-shadow-front), 0 0 0 4px rgba(255, 255, 255, .5);
+}
+
+.pcard__photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.theme-roses .pcard figcaption {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: var(--t-sm);
+  letter-spacing: .12em;
+  text-transform: none;
+  color: var(--ink-soft);
+  padding: 4px 6px 14px;
+}
+
+.theme-roses .rbtn {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(255, 255, 255, .95);
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-s);
+}
+.theme-roses .dots button { background: var(--accent); }
+.theme-roses .deck__count { color: var(--ink-soft); }
+
+.chap--4 .title { max-width: calc(24ch + .8em); }
+.heart-inline {
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  margin: 0 .28em;
+  vertical-align: -.02em;
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   11. Финал
+   -------------------------------------------------------------------------- */
+.finale { gap: clamp(16px, 2.4vh, 24px); text-align: center; }
+
+.finale__title {
+  font-weight: 300;
+  letter-spacing: -.02em;
+  max-width: 30ch;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.finale__title em { color: var(--accent); font-style: normal; }
+
+.finale .signature { max-width: 860px; margin-inline: auto; }
+.finale .signature__glass {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 48px) clamp(20px, 3.6vw, 48px);
+    /* отодвинуть плитку от заголовка */
+    margin-top: clamp(20px, 3.2vw, 42px);
+  }
+  .finale .signature__text {
+    font-size: 5rem;
+    font-size: var(--sig-size);
+  }
+  /* и кнопки от плитки */
+  .finale .hero__actions { margin-top: clamp(20px, 3.2vw, 42px); }
+
+  /* Зазор между названием главы и её заголовком — одинаковый везде */
+  .chap .eyebrow { margin-bottom: var(--gap-chapter); }
+
+  /* в главе 1 этот промежуток задаёт grid-gap, поэтому добавку отступа
+     вычитаем — итог тот же, что и в остальных главах */
+  .greet .eyebrow { margin-bottom: calc(var(--gap-chapter) - clamp(16px, 2.6vh, 26px)); }
+
+.footer {
+  background: rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, .8);
+}
+.footer__names {
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+/* Перенос между именами работает только на телефоне: на широком экране
+   все шесть имён помещаются в одну строку. */
+.footer__br { display: none; }
+/* ...но скрытый перенос съедал разделитель: «Андрей» и «Татьяна»
+   слипались. На десктопе звёздочку возвращаем вручную, на телефоне —
+   имена стоят на разных строках, и хвост не нужен. */
+.footer__join::after { content: "*"; }
+.footer__date { display: block; margin-top: 6px; }
+
+.footer__copy { display: block; margin-top: 10px; font-size: .86rem; }
+.footer__copy a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+.footer__copy a:hover { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   12. Адаптив
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .theme-roses { --card-w: clamp(250px, 46vw, 380px); --pile-shift: .76; }
+}
+
+@media (max-width: 700px) {
+  .theme-roses {
+    --card-w: min(70vw, 300px);
+    --pile-shift: .1;
+    --card-h: calc(var(--card-w) * 1.34);
+  }
+  .theme-roses .topbar { padding-block: 12px; }
+  .theme-roses .topbar__mark { font-size: var(--t-xs); padding: 8px 15px 8px 10px; }
+  .theme-roses .hero { padding-top: 112px; }
+  .theme-roses .sky-rays { opacity: .3; }
+  .theme-roses .bloom--hero { opacity: .2; width: 74vw; right: -14%; }
+  .theme-roses .bloom--hero2 { display: none; }
+  .theme-roses .deck__nav { gap: 10px; }
+  .theme-roses .dots { display: none; }
+  .theme-roses .rbtn { width: 46px; height: 46px; }
+  /* Размер подписи вынесен в отдельный запрос до 650px — см. в конце файла. */
+  /* Подписи в две строки, по три имени */
+  .footer__br { display: inline; }
+  .footer__join::after { content: none; }
+}
+
+/* Подпись на телефоне: 4 строки вместо 3, поэтому кегль крупнее.
+   Точка 650px — та ширина, на которой верхний текст перестаёт умещаться
+   в 3 строки и уходит в 4-ю. Раньше переход стоял на 700px.
+   Условие @media не умеет читать переменные, поэтому 650px приходится
+   писать числом; сам кегль берётся из --sig-size, как и на десктопе. */
+/* Четвёртая строка на узком экране без участия скрипта: пустой спан,
+   который на широком экране скрыт. Если скрипт не запустился, текст
+   всё равно ляжет в четыре строки, а не в три. */
+.br-narrow { display: none; }
+
+@media (max-width: 650px) {
+  :root,
+  .theme-roses {
+    --sig-size: 2.4rem;
+    --sig-size: clamp(2.4rem, 9.6vw, 3.9rem);
+    --sig-narrow: 1;
+  }
+  .theme-roses .signature__text,
+  .finale .signature__text {
+    font-size: 2.4rem;
+    font-size: var(--sig-size);
+    text-wrap: wrap;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+  .br-narrow { display: inline; }
+  .br-narrow::after { content: "\A"; white-space: pre; }
+}
+
+@media print {
+  .theme-roses .page__bg,
+  .theme-roses .sky-rays,
+  .theme-roses .chap__bg { background: #fff !important; display: none; }
+}
